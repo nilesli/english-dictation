@@ -1,4 +1,4 @@
-/* 英文默書温習 · app shell · d16 */
+/* 英文默書温習 · app shell · d17 */
 (function () {
   "use strict";
 
@@ -114,6 +114,41 @@
       : { title: "（未載入範圍）", parts: { A: { items: [] }, B: { passages: [] }, C: { items: [] }, D: { items: [] } } };
   }
 
+  /* d17: parts the current unit actually has (Part D hidden when the unit has no Part D items) */
+  function unitPartsAvailable(unit) {
+    unit = unit || currentUnit || resolveUnit();
+    const order = ["A", "B", "C", "D"];
+    const parts = (unit && unit.parts) || {};
+    return order.filter(function (k) {
+      const p = parts[k];
+      if (!p) return k !== "D";
+      if (k === "D") return Array.isArray(p.items) && p.items.length > 0;
+      return true;
+    });
+  }
+
+  function syncPartButtons() {
+    const avail = unitPartsAvailable(currentUnit);
+    ["#study-parts", "#quiz-parts"].forEach(function (sel) {
+      $$(sel + ' button[data-part="D"]').forEach(function (b) {
+        const show = avail.indexOf("D") >= 0;
+        b.hidden = !show;
+        b.disabled = !show;
+      });
+    });
+    const hint = $("#quiz-parts-hint");
+    if (hint) {
+      hint.textContent =
+        avail.indexOf("D") >= 0
+          ? "撳 A／B／C／D 開關；「全部」一次選晒。只考選中部分。"
+          : "撳 A／B／C 開關；「全部」一次選晒。只考選中部分。";
+    }
+    if (avail.indexOf("D") < 0 && studyPart === "D") {
+      studyPart = "A";
+      setSegActive("#study-parts", studyPart);
+    }
+  }
+
   function refreshUnitBadge() {
     currentUnit = resolveUnit();
     const badge = $("#unit-badge");
@@ -125,6 +160,7 @@
     if (paste && !currentUnit.custom && window.DictationData && DictationData.unitToPasteLines) {
       paste.value = DictationData.unitToPasteLines(currentUnit);
     }
+    syncPartButtons();
   }
 
   function showView(id) {
@@ -162,7 +198,9 @@
 
   /* ---------- Study ---------- */
   function selectedPartsStudy(current) {
-    if (current === "ALL") return ["A", "B", "C", "D"];
+    const avail = unitPartsAvailable(currentUnit);
+    if (current === "ALL") return avail.slice();
+    if (avail.indexOf(current) < 0) return ["A"];
     return [current];
   }
 
@@ -173,7 +211,7 @@
   }
 
   function normalizePartList(parts) {
-    const order = ["A", "B", "C", "D"];
+    const order = unitPartsAvailable(currentUnit);
     const set = {};
     (parts || []).forEach(function (p) {
       const s = String(p || "").toUpperCase();
@@ -186,9 +224,10 @@
   }
 
   function syncQuizPartsUi() {
+    const avail = unitPartsAvailable(currentUnit);
     const selected = normalizePartList(quizPartsSelected);
     quizPartsSelected = selected;
-    const allOn = selected.length === 4;
+    const allOn = selected.length === avail.length;
     $$("#quiz-parts button").forEach(function (b) {
       const p = b.getAttribute("data-part");
       const on = p === "ALL" ? allOn : selected.indexOf(p) >= 0;
@@ -198,16 +237,17 @@
     const label = $("#quiz-parts-label");
     if (label) {
       label.textContent = allOn
-        ? "已選：全部 Part A–D"
+        ? "已選：全部 Part " + avail[0] + "–" + avail[avail.length - 1]
         : "已選：Part " + selected.join("、");
     }
   }
 
   function toggleQuizPart(part) {
     const p = String(part || "").toUpperCase();
+    const avail = unitPartsAvailable(currentUnit);
     if (p === "ALL") {
-      quizPartsSelected = ["A", "B", "C", "D"];
-    } else if (["A", "B", "C", "D"].indexOf(p) >= 0) {
+      quizPartsSelected = avail.slice();
+    } else if (avail.indexOf(p) >= 0) {
       const cur = normalizePartList(quizPartsSelected);
       const idx = cur.indexOf(p);
       if (idx >= 0) {
@@ -258,7 +298,7 @@
     if (nav) nav.hidden = studyPart === "B";
     if (!studyCards.length) {
       meta.textContent = "呢個 Part 暫時冇內容";
-      body.innerHTML = "<p>請去「管理範圍」載入 4A U4 或貼上詞語。</p>";
+      body.innerHTML = "<p>請去「管理範圍」載入 4B U4 或貼上詞語。</p>";
       return;
     }
     const card = studyCards[studyIdx];
@@ -743,7 +783,7 @@
     const parts = normalizePartList(quizPartsSelected);
     $("#quiz-score").textContent = quizCorrect + "/" + total;
     const pct = total ? Math.round((quizCorrect / total) * 100) : 0;
-    const partsLabel = parts.length === 4 ? "全部" : parts.join("、");
+    const partsLabel = parts.length === unitPartsAvailable(currentUnit).length ? "全部" : parts.join("、");
     $("#quiz-score-pct").textContent =
       "正確率 " + pct + "% · 範圍 Part " + partsLabel;
     var rwEl = $("#quiz-rewrite-count");
@@ -866,7 +906,7 @@
     refreshUnitBadge();
     $("#paste-area").value = DictationData.unitToPasteLines(DictationData.UNIT_U4);
     $("#unit-title-input").value = DictationData.UNIT_U4.title;
-    toast("已載入 4A U4 範例");
+    toast("已載入 4B U4 範例");
   }
 
   function savePaste() {
@@ -1202,7 +1242,7 @@
           toast("朗讀未就緒");
           return;
         }
-        DictationSpeech.speak("spaghetti").catch(function (e) {
+        DictationSpeech.speak("vegetables").catch(function (e) {
           toast(e.message || "朗讀失敗");
         });
       });

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>英文默書温習</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261101d16" />
+  <link rel="stylesheet" href="css/styles.css?v=20261217d17" />
 </head>
 <body>
   <header class="app-header">
@@ -57,7 +57,7 @@
           </div>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn-replay" id="btn-test-speak">🔊 試聽「spaghetti」</button>
+          <button type="button" class="btn-replay" id="btn-test-speak">🔊 試聽「vegetables」</button>
         </div>
         <p class="meta-line" id="speech-support"></p>
       </div>
@@ -70,7 +70,7 @@
       <div id="teacher-body"><p class="empty-note">尚未載入。</p></div>
     </details>
 
-      <p class="footer-note">英文默書温習 · d16 · ?v=20261101d16 · 本機＋雲端成績</p>
+      <p class="footer-note">英文默書温習 · d17 · ?v=20261217d17 · 本機＋雲端成績</p>
     </section>
 
     <!-- MANAGE -->
@@ -82,20 +82,20 @@
 
       <div class="card">
         <div class="btn-row">
-          <button type="button" class="btn-primary" id="btn-load-u4">載入 4A U4 範例</button>
+          <button type="button" class="btn-primary" id="btn-load-u4">載入 4B U4 範例</button>
           <button type="button" class="btn-secondary" id="btn-clear-custom">還原用範例單元</button>
         </div>
-        <p class="meta-line">範例相：<a class="sample-link" href="assets/sample-scope-4a-u4.jpg" target="_blank" rel="noopener">sample-scope-4a-u4.jpg</a></p>
+        <p class="meta-line">範例相：<a class="sample-link" href="assets/sample-scope-4b-u4.jpg" target="_blank" rel="noopener">sample-scope-4b-u4.jpg</a></p>
       </div>
 
       <div class="card">
         <div class="field">
           <label for="paste-area">貼上文字範圍</label>
-          <textarea id="paste-area" placeholder="prawn salad | 蝦沙律&#10;spaghetti&#10;…"></textarea>
+          <textarea id="paste-area" placeholder="salty food&#10;vegetables&#10;…"></textarea>
         </div>
         <div class="field" style="margin-top:0.75rem">
           <label for="unit-title-input">單元名稱</label>
-          <input type="text" id="unit-title-input" placeholder="例如：4A U4 – Eating out" />
+          <input type="text" id="unit-title-input" placeholder="例如：4B U4 – A balanced diet" />
         </div>
         <div class="btn-row">
           <button type="button" class="btn-ok" id="btn-save-paste">儲存呢份範圍</button>
@@ -166,12 +166,12 @@
     <section class="view" id="view-quiz" aria-label="模擬默書">
       <div class="hero">
         <h2>模擬默書</h2>
-        <p>聽完用畫面鍵盤打字；听唔清可撳「再聽一次」。對話／背默段開題唔自動播音。</p>
+        <p>聽完用畫面鍵盤打字；听唔清可撳「再聽一次」。背默段開題唔自動播音。</p>
       </div>
 
       <div class="card" id="quiz-setup">
         <label class="meta-line">揀 Part（可多選）</label>
-        <p class="hint" style="color:var(--muted);margin:0.25rem 0 0.5rem">撳 A／B／C／D 開關；「全部」一次選晒。只考選中部分。</p>
+        <p class="hint" id="quiz-parts-hint" style="color:var(--muted);margin:0.25rem 0 0.5rem">撳 A／B／C 開關；「全部」一次選晒。只考選中部分。</p>
         <div class="seg multi" id="quiz-parts" role="group" aria-label="默書範圍多選">
           <button type="button" data-part="A" class="active" aria-pressed="true">A</button>
           <button type="button" data-part="B" aria-pressed="false">B</button>
@@ -271,13 +271,13 @@
 
   <div class="toast" id="toast" hidden role="status"></div>
 
-  <script src="js/data-u4.js?v=20261101d16"></script>
-  <script src="js/storage.js?v=20261101d16"></script>
-  <script src="js/firebase-config.js?v=20261101d16"></script>
-  <script src="js/speech.js?v=20261101d16"></script>
-  <script src="js/ocr.js?v=20261101d16"></script>
-  <script src="js/keyboard.js?v=20261101d16"></script>
-  <script src="js/app.js?v=20261101d16"></script>
-  <script src="js/cloud.js?v=20261101d16"></script>
+  <script src="js/data-u4.js?v=20261217d17"></script>
+  <script src="js/storage.js?v=20261217d17"></script>
+  <script src="js/firebase-config.js?v=20261217d17"></script>
+  <script src="js/speech.js?v=20261217d17"></script>
+  <script src="js/ocr.js?v=20261217d17"></script>
+  <script src="js/keyboard.js?v=20261217d17"></script>
+  <script src="js/app.js?v=20261217d17"></script>
+  <script src="js/cloud.js?v=20261217d17"></script>
 </body>
 </html>

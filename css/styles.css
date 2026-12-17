@@ -995,3 +995,5 @@ table.hist th {
     min-height: 56px;
   }
 }
+
+.seg button[hidden] { display: none !important; }

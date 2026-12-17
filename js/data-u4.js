@@ -1,4 +1,4 @@
-/* 4A U4 – Eating out · Salesian Yip Hon Millennium Primary School · preloaded sample */
+/* 4B U4 – A balanced diet · Salesian Yip Hon Millennium Primary School · preloaded sample · d17 */
 (function (global) {
   "use strict";
 
@@ -7,110 +7,98 @@
     kind: "passage",
     label: "段落",
     beimo: false,
-    // full text with underline markers as {u}...{/u}
     html:
-      "Ella and Sam {u}ordered{/u} macaroni with mushrooms and beef curry for dinner. " +
-      "The mushrooms {u}were{/u} bland. The curry {u}was{/u} too salty. " +
-      "It was the worst curry in Sam’s life.",
+      "Fried food is bad for your skin and makes you fat. " +
+      "Plus, French fries aren't good for your heart because they are salty. " +
+      "You can bake sweet potato fries instead.",
     plain:
-      "Ella and Sam ordered macaroni with mushrooms and beef curry for dinner. " +
-      "The mushrooms were bland. The curry was too salty. " +
-      "It was the worst curry in Sam’s life.",
+      "Fried food is bad for your skin and makes you fat. " +
+      "Plus, French fries aren't good for your heart because they are salty. " +
+      "You can bake sweet potato fries instead.",
     sentences: [
       {
-        id: "b-s1a",
-        text: "Ella and Sam ordered macaroni with mushrooms",
-        focus: "ordered",
-      },
-      {
-        id: "b-s1b",
-        text: "and beef curry for dinner.",
+        id: "b-s1",
+        text: "Fried food is bad for your skin and makes you fat.",
         focus: null,
       },
       {
         id: "b-s2",
-        text: "The mushrooms were bland.",
-        focus: "were",
+        text: "Plus, French fries aren't good for your heart because they are salty.",
+        focus: null,
       },
       {
         id: "b-s3",
-        text: "The curry was too salty.",
-        focus: "was",
-      },
-      {
-        id: "b-s4",
-        text: "It was the worst curry in Sam’s life.",
+        text: "You can bake sweet potato fries instead.",
         focus: null,
       },
     ],
-    focusPhrases: ["ordered", "were", "was"],
+    focusPhrases: [],
   };
 
-  const PART_B_DIALOGUE = {
-    id: "b-dlg",
-    kind: "dialogue",
-    label: "對話／背默",
-    beimo: true, // 第二段背默：由 What would you like? 起；開題唔自動朗讀
+  const PART_B_RECITATION = {
+    id: "b-recite",
+    kind: "passage",
+    label: "段落",
+    beimo: true, // ** 背默：由 Grain products give us energy. 起；開題唔自動朗讀
     html:
-      "{u}What would you like?{/u} {u}I’d like{/u} soup noodles. " +
-      "Which {u}would you like{/u}, dumplings or pork chop? {u}I’d like{/u} dumplings, please.",
+      "Grain products give us energy. We need to eat enough " +
+      "grain products such as rice, pasta and bread. Meat has lots of " +
+      "protein, and protein is good for your muscles. However, don’t " +
+      "eat too much meat because it can cause heart problems.",
     plain:
-      "What would you like? I’d like soup noodles. " +
-      "Which would you like, dumplings or pork chop? I’d like dumplings, please.",
+      "Grain products give us energy. We need to eat enough " +
+      "grain products such as rice, pasta and bread. Meat has lots of " +
+      "protein, and protein is good for your muscles. However, don’t " +
+      "eat too much meat because it can cause heart problems.",
     sentences: [
       {
-        id: "b-d1",
-        text: "What would you like?",
-        focus: "What would you like?",
+        id: "b-r1",
+        text: "Grain products give us energy.",
+        focus: null,
       },
       {
-        id: "b-d2",
-        text: "I’d like soup noodles.",
-        focus: "I’d like",
+        id: "b-r2",
+        text: "We need to eat enough grain products such as rice, pasta and bread.",
+        focus: null,
       },
       {
-        id: "b-d3",
-        text: "Which would you like, dumplings or pork chop?",
-        focus: "would you like",
+        id: "b-r3",
+        text: "Meat has lots of protein, and protein is good for your muscles.",
+        focus: null,
       },
       {
-        id: "b-d4",
-        text: "I’d like dumplings, please.",
-        focus: "I’d like",
+        id: "b-r4",
+        text: "However, don’t eat too much meat because it can cause heart problems.",
+        focus: null,
       },
     ],
-    focusPhrases: [
-      "What would you like?",
-      "I’d like",
-      "would you like",
-      "I’d like",
-    ],
+    focusPhrases: [],
   };
 
   const UNIT_U4 = {
-    id: "4a-u4-eating-out",
-    title: "4A U4 – Eating out",
+    id: "4b-u4-balanced-diet",
+    title: "4B U4 – A balanced diet",
     school: "慈幼葉漢千禧小學 Salesian Yip Hon Millennium Primary School",
     level: "P.4",
-    version: "20261101d9",
+    version: "20261217d17",
     parts: {
       A: {
         id: "A",
         name: "Part A 詞語",
         weight: "20%",
         items: [
-          { id: "a1", en: "prawn salad", zh: "蝦沙律" },
-          { id: "a2", en: "meat sauce", zh: "肉醬" },
-          { id: "a3", en: "spaghetti", zh: "意粉" },
-          { id: "a4", en: "sour", zh: "酸" },
-          { id: "a5", en: "bitter", zh: "苦" },
+          { id: "a1", en: "salty food", zh: "" },
+          { id: "a2", en: "sugary food", zh: "" },
+          { id: "a3", en: "calcium", zh: "" },
+          { id: "a4", en: "vegetables", zh: "" },
+          { id: "a5", en: "grain products", zh: "" },
         ],
       },
       B: {
         id: "B",
-        name: "Part B 朗誦",
+        name: "Part B 篇章",
         weight: "60%",
-        passages: [PART_B_PARAGRAPH, PART_B_DIALOGUE],
+        passages: [PART_B_PARAGRAPH, PART_B_RECITATION],
       },
       C: {
         id: "C",
@@ -119,57 +107,36 @@
         items: [
           {
             id: "c1",
-            base: "have",
-            past: "had",
-            ing: "having",
-            speakSet: "have, had, having",
+            base: "drink",
+            past: "drank",
+            ing: "drinking",
+            speakSet: "drink, drank, drinking",
           },
           {
             id: "c2",
-            base: "take",
-            past: "took",
-            ing: "taking",
-            speakSet: "take, took, taking",
+            base: "choose",
+            past: "chose",
+            ing: "choosing",
+            speakSet: "choose, chose, choosing",
           },
           {
             id: "c3",
-            base: "taste",
-            past: "tasted",
-            ing: "tasting",
-            speakSet: "taste, tasted, tasting",
+            base: "give",
+            past: "gave",
+            ing: "giving",
+            speakSet: "give, gave, giving",
           },
           {
             id: "c4",
-            base: "work",
-            past: "worked",
-            ing: "working",
-            speakSet: "work, worked, working",
+            base: "keep",
+            past: "kept",
+            ing: "keeping",
+            speakSet: "keep, kept, keeping",
           },
-        ],
-      },
-      D: {
-        id: "D",
-        name: "Part D 食物／形容詞",
-        weight: "@10%",
-        note: "Book p.83-84",
-        items: [
-          { id: "d1", en: "pumpkin soup", zh: "南瓜湯" },
-          { id: "d2", en: "baked lobster", zh: "焗龍蝦" },
-          { id: "d3", en: "barbecue pork", zh: "叉燒" },
-          { id: "d4", en: "steamed fish", zh: "蒸魚" },
-          { id: "d5", en: "fruit tart", zh: "水果撻" },
-          { id: "d6", en: "roast suckling pig", zh: "燒乳豬" },
-          { id: "d7", en: "fish balls", zh: "魚蛋" },
-          { id: "d8", en: "cream puff", zh: "奶油泡芙" },
-          { id: "d9", en: "deep-fried wontons", zh: "炸雲吞" },
-          { id: "d10", en: "savory", zh: "鹹香／可口" },
-          { id: "d11", en: "juicy", zh: "多汁" },
-          { id: "d12", en: "overcooked", zh: "煮得過熟" },
         ],
       },
     },
   };
-
 
   /** ~4–5 words per chunk for Part B listening */
   function chunkWords(text, maxWords) {
@@ -320,7 +287,7 @@
       });
     }
 
-    if (parts.includes("D")) {
+    if (parts.includes("D") && unit.parts.D && Array.isArray(unit.parts.D.items)) {
       unit.parts.D.items.forEach(function (it) {
         out.push({
           id: it.id,
@@ -407,7 +374,7 @@
       });
     }
 
-    if (parts.includes("D")) {
+    if (parts.includes("D") && unit.parts.D && Array.isArray(unit.parts.D.items)) {
       unit.parts.D.items.forEach(function (it) {
         cards.push({
           id: it.id,
@@ -445,10 +412,12 @@
     unit.parts.C.items.forEach(function (it) {
       lines.push(it.speakSet);
     });
-    lines.push("## Part D");
-    unit.parts.D.items.forEach(function (it) {
-      lines.push(it.en + (it.zh ? " | " + it.zh : ""));
-    });
+    if (unit.parts.D && Array.isArray(unit.parts.D.items) && unit.parts.D.items.length) {
+      lines.push("## Part D");
+      unit.parts.D.items.forEach(function (it) {
+        lines.push(it.en + (it.zh ? " | " + it.zh : ""));
+      });
+    }
     return lines.join("\n");
   }
 
